@@ -1,3 +1,6 @@
 # Undo the GitHub's default
 # https://github.com/github/linguist/blob/96ad1185828f44bb9b774328a584551ee57ed264/lib/linguist/vendor.yml#L177
 *.d.ts -linguist-vendored
+# Keep LF line endings in the working tree on every OS (Windows Git defaults to CRLF).
+# Files already committed with CRLF are left as they are.
+* text=auto eol=lf
