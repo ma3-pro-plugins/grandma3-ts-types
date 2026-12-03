@@ -32,16 +32,17 @@ interface Obj<
 	Addr(...args: any): any;
 	AddrNative(): string;
 	/** Adds a child to the end of this object childrens list */
-	Append(clazz?: string, undo?: UndoHandle, count?: number): any;
+	Append<T extends Obj>(clazz?: string, undo?: UndoHandle, count?: number): T;
 	Aquire(clazz?: string, undo?: UndoHandle): ChildType;
 	Changed(...args: any): any;
-	Children(): ChildType[];
+	/** Dense list of existing children only; never sparse and never contains undefined. */
+	Children(): NonNullable<ChildType>[];
 	ClearList(...args: any): any;
 	ClearUIChildren(...args: any): any;
 	/**
 	 * Sometimes when Children() returns no result, then CmdlineChildren will.
 	 */
-	CmdlineChildren(): ChildType[];
+	CmdlineChildren(): NonNullable<ChildType>[];
 	CommandAt(...args: any): any;
 	CommandCall(...args: any): any;
 	CommandCreateDefaults(...args: any): any;

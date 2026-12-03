@@ -46,7 +46,15 @@ type CmdlineChild =
 	| TagFakeCollect
 	| RunningPlaybacks;
 
-type Undos = Obj<Cmdline, any>;
+/**
+ * Oops stack on this cmdline (forum #70105).
+ * Children are Oops-able command entries — use `:Children()`, then `.name`.
+ * `:Dump()` prints the stack. `:GetLineAt()` is empty here (not the Oops list).
+ * Not `CreateUndo` / `UndoHandle`.
+ */
+type Undos = Obj<Cmdline, OopsEntry>;
+/** One Oops-able command on `CmdObj().Undos`. Confirmed: `.name`. GetClass unconfirmed. */
+type OopsEntry = Obj<Undos, void>;
 type Library = Obj<Cmdline, any>;
 type TabRegistry = Obj<Cmdline, any>;
 type TempStoreSettings = Obj<Cmdline, any>;

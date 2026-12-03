@@ -174,8 +174,8 @@ declare function GetRTChannel(rt_index: number): RTChannel;
 declare function GetRTChannelCount(...args: any): any;
 declare function GetSelectedAttribute(...args: any): any;
 declare function GetShowFileStatus(): string;
-declare function GetSubfixture(...args: any): Fixture | SubFixture;
-declare function GetSubfixtureCount(...args: any): any;
+declare function GetSubfixture(sf_index: number): Fixture | SubFixture;
+declare function GetSubfixtureCount(): any;
 /**
  * Returns target handles for a selection object.
  * MA 2.4+ — pair with ObjectSelection when handles table is insufficient.
